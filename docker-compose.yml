@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-warmup_platform}
+      POSTGRES_USER: ${POSTGRES_USER:-warmup}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-warmup_dev}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+  redis:
+    image: redis:8-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ConnectionStrings__Default: Host=${DB_HOST:-postgres};Database=${POSTGRES_DB:-warmup_platform};Username=${POSTGRES_USER:-warmup};Password=${POSTGRES_PASSWORD:-warmup_dev}
+      ConnectionStrings__Redis: ${REDIS_HOST:-redis:6379}
+      EvolutionApi__BaseUrl: ${EVOLUTION_API_BASE_URL:-http://evolution-api:8080}
+      EvolutionApi__ApiKey: ${EVOLUTION_API_KEY:-}
+      Gemini__ApiKey: ${GEMINI_API_KEY:-}
+      Gemini__Model: ${GEMINI_MODEL:-gemini-2.0-flash}
+      Jwt__Secret: ${JWT_SECRET:-dev-secret-change-in-production-min-32-chars}
+      Jwt__Issuer: ${JWT_ISSUER:-WarmupPlatform}
+      Jwt__Audience: ${JWT_AUDIENCE:-WarmupPlatform.Admin}
+      Jwt__ExpirationMinutes: ${JWT_EXPIRATION_MINUTES:-720}
+      Frontend__Url: ${FRONTEND_URL:-http://localhost:3000}
+      Admin__Username: ${ADMIN_USERNAME:-admin}
+      Admin__Password: ${ADMIN_PASSWORD:-WarmupAdmin123!}
+      Admin__Role: ${ADMIN_ROLE:-admin}
+    ports:
+      - "${BACKEND_PORT:-5000}:8080"
+    depends_on:
+      - postgres
+      - redis
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000}
+      NEXT_PUBLIC_SIGNALR_URL: ${NEXT_PUBLIC_SIGNALR_URL:-http://localhost:5000}
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

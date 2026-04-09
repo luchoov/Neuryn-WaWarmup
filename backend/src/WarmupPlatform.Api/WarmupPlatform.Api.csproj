@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\WarmupPlatform.InstanceManager\WarmupPlatform.InstanceManager.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.ProfileManager\WarmupPlatform.ProfileManager.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.Orchestrator\WarmupPlatform.Orchestrator.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.DialogEngine\WarmupPlatform.DialogEngine.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.BehaviorSimulator\WarmupPlatform.BehaviorSimulator.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.FlowExecutors\WarmupPlatform.FlowExecutors.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.EvolutionAdapter\WarmupPlatform.EvolutionAdapter.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.Shared\WarmupPlatform.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire.AspNetCore" Version="*" />
+    <PackageReference Include="Hangfire.PostgreSql" Version="*" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="*" />
+    <PackageReference Include="StackExchange.Redis" Version="*" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

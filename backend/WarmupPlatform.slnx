@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WarmupPlatform.Api/WarmupPlatform.Api.csproj" />
+    <Project Path="src/WarmupPlatform.BehaviorSimulator/WarmupPlatform.BehaviorSimulator.csproj" />
+    <Project Path="src/WarmupPlatform.DialogEngine/WarmupPlatform.DialogEngine.csproj" />
+    <Project Path="src/WarmupPlatform.EvolutionAdapter/WarmupPlatform.EvolutionAdapter.csproj" />
+    <Project Path="src/WarmupPlatform.FlowExecutors/WarmupPlatform.FlowExecutors.csproj" />
+    <Project Path="src/WarmupPlatform.InstanceManager/WarmupPlatform.InstanceManager.csproj" />
+    <Project Path="src/WarmupPlatform.Orchestrator/WarmupPlatform.Orchestrator.csproj" />
+    <Project Path="src/WarmupPlatform.ProfileManager/WarmupPlatform.ProfileManager.csproj" />
+    <Project Path="src/WarmupPlatform.Shared/WarmupPlatform.Shared.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\WarmupPlatform.Shared\WarmupPlatform.Shared.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.InstanceManager\WarmupPlatform.InstanceManager.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.ProfileManager\WarmupPlatform.ProfileManager.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.DialogEngine\WarmupPlatform.DialogEngine.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.BehaviorSimulator\WarmupPlatform.BehaviorSimulator.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.EvolutionAdapter\WarmupPlatform.EvolutionAdapter.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="*" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

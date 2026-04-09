@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\WarmupPlatform.Shared\WarmupPlatform.Shared.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.InstanceManager\WarmupPlatform.InstanceManager.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.FlowExecutors\WarmupPlatform.FlowExecutors.csproj" />
+    <ProjectReference Include="..\WarmupPlatform.ProfileManager\WarmupPlatform.ProfileManager.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire.Core" Version="*" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="*" />
+    <PackageReference Include="StackExchange.Redis" Version="*" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
